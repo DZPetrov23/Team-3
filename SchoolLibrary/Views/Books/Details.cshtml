@@ -1,0 +1,12 @@
+@model Book
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="details-card" aria-labelledby="page-title">
+    <div class="eyebrow">Детайли за книга</div>
+    <h1 id="page-title">@Model.Title</h1>
+    <div class="detail-row"><strong>Автор</strong><span>@Model.Author</span></div>
+    <div class="detail-row"><strong>Статус</strong><span class="status @(Model.IsBorrowed ? "taken" : "free")">@(Model.IsBorrowed ? "Заета" : "Налична")</span></div>
+    <p class="detail-back"><a asp-action="Index">← Обратно към каталога</a></p>
+</section>

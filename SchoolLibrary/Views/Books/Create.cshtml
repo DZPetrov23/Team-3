@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Добави книга";
+}
+
+<section aria-labelledby="page-title">
+    <div class="eyebrow">Нов запис</div>
+    <h1 id="page-title">Добави книга</h1>
+    <form class="book-form" asp-action="Create" method="post">
+        <div class="form-field">
+            <label for="title">Заглавие</label>
+            <input id="title" name="title" required />
+        </div>
+        <div class="form-field">
+            <label for="author">Автор</label>
+            <input id="author" name="author" required />
+        </div>
+        <div class="form-actions">
+            <button type="submit">Добави книга</button>
+            <a asp-action="Index">Отказ</a>
+        </div>
+    </form>
+</section>
