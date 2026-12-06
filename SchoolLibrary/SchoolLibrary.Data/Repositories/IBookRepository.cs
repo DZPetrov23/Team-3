@@ -7,4 +7,7 @@ public interface IBookRepository
     IReadOnlyList<Book> GetAll();
     Book? GetById(int id);
     void Add(Book book);
+    void Update(Book book);
+    void Delete(Book book);
+    int CountActiveLoans(int bookId);
 }

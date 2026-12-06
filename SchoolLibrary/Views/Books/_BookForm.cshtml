@@ -1,0 +1,7 @@
+@model BookFormModel
+<input asp-for="Id" type="hidden" />
+<div class="form-field"><label asp-for="Title">Заглавие</label><input asp-for="Title" /><span asp-validation-for="Title" class="validation-error"></span></div>
+<div class="form-field"><label asp-for="Author">Автор</label><input asp-for="Author" /><span asp-validation-for="Author" class="validation-error"></span></div>
+<div class="form-field"><label asp-for="Year">Година</label><input asp-for="Year" type="number" /><span asp-validation-for="Year" class="validation-error"></span></div>
+<div class="form-field"><label asp-for="TotalCopies">Брой копия</label><input asp-for="TotalCopies" type="number" /><span asp-validation-for="TotalCopies" class="validation-error"></span></div>
+<div class="form-field"><label asp-for="GenreId">Жанр</label><select asp-for="GenreId" asp-items="ViewBag.Genres"><option value="0">– изберете жанр –</option></select><span asp-validation-for="GenreId" class="validation-error"></span></div>

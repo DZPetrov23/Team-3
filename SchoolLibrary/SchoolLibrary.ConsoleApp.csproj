@@ -15,6 +15,7 @@
     <ItemGroup>
       <Compile Include="Program.cs" />
       <Compile Include="Controllers\**\*.cs" />
+      <Compile Include="Models\**\*.cs" />
       <ProjectReference Include="SchoolLibrary.Data\SchoolLibrary.Data.csproj" />
       <ProjectReference Include="SchoolLibrary.service\SchoolLibrary.service.csproj" />
     </ItemGroup>
