@@ -1,3 +1,3 @@
 @model GenreFormModel
 @{ ViewData["Title"] = "Добави жанр"; }
-<h1>Добави жанр</h1><form class="book-form" asp-action="Create" method="post"><div class="form-field"><label asp-for="Name">Жанр</label><input asp-for="Name" /><span asp-validation-for="Name" class="validation-error"></span></div><div class="actions"><button type="submit">Добави</button><a asp-action="Index">Отказ</a></div></form>
+<h1>Добави жанр</h1><form class="book-form" asp-action="Create" method="post"><div class="form-field"><label asp-for="Name">Жанр</label><input asp-for="Name" /><span asp-validation-for="Name" class="validation-error"></span></div><div class="actions"><button class="primary-button" type="submit">Добави</button><a asp-action="Index">Отказ</a></div></form>
