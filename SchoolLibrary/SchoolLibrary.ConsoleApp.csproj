@@ -9,7 +9,7 @@
         <RootNamespace>SchoolLibrary.UI</RootNamespace>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
         <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-        <DefaultItemExcludes>$(DefaultItemExcludes);SchoolLibrary.Data\**;SchoolLibrary.service\**;SchoolLibrary.Tests\**</DefaultItemExcludes>
+        <DefaultItemExcludes>$(DefaultItemExcludes);SchoolLibrary.Data\**;SchoolLibrary.Service\**;SchoolLibrary.Tests\**</DefaultItemExcludes>
     </PropertyGroup>
 
     <ItemGroup>
@@ -17,7 +17,14 @@
       <Compile Include="Controllers\**\*.cs" />
       <Compile Include="Models\**\*.cs" />
       <ProjectReference Include="SchoolLibrary.Data\SchoolLibrary.Data.csproj" />
-      <ProjectReference Include="SchoolLibrary.service\SchoolLibrary.service.csproj" />
+      <ProjectReference Include="SchoolLibrary.Service\SchoolLibrary.Service.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.*">
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        <PrivateAssets>all</PrivateAssets>
+      </PackageReference>
     </ItemGroup>
 
 </Project>
