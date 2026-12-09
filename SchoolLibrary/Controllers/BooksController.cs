@@ -15,7 +15,8 @@ public class BooksController : AppController
 
     public IActionResult Index(string? search)
     {
-        var books = _service.SearchBooks(search);
+        var books = _service.GetAllBooks();
+        if (!string.IsNullOrWhiteSpace(search)) books = books.Where(b => b.Title.Contains(search, StringComparison.OrdinalIgnoreCase) || b.Author.Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
         ViewData["Search"] = search;
         return View(books);
     }
@@ -70,6 +71,11 @@ public class BooksController : AppController
         var result = _service.Delete(id); Notify(result);
         return RedirectToAction(result.Success ? nameof(Index) : nameof(Delete), result.Success ? null : new { id });
     }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult Borrow(int id) { TempData["Message"] = _service.BorrowBook(id); TempData["MessageType"] = "success"; return RedirectToAction(nameof(Index)); }
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult Return(int id) { TempData["Message"] = _service.ReturnBook(id); TempData["MessageType"] = "success"; return RedirectToAction(nameof(Index)); }
 
     private void LoadGenres() => ViewBag.Genres = new SelectList(_genres.GetAll(), "Id", "Name");
 }

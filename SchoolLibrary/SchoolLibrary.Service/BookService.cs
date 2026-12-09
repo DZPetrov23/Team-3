@@ -14,9 +14,15 @@ public class BookService
         _genreRepository = genreRepository;
     }
 
-    public List<BookListItem> SearchBooks(string? search) => _bookRepository.GetList(search);
+    public BookService(IBookRepository repository) : this(repository, new InMemoryGenreRepository(repository)) { }
 
-    public Book? GetBook(int id) => _bookRepository.GetById(id);
+    public IReadOnlyList<Book> GetAllBooks() => _bookRepository.GetAll();
+    public Book? GetBook(int id)
+    {
+        var book = _bookRepository.GetById(id);
+        if (book is not null) book.Genre = _genreRepository.GetById(book.GenreId);
+        return book;
+    }
 
     public OperationResult Create(string? title, string? author, int year, int totalCopies, int genreId)
     {
@@ -56,5 +62,30 @@ public class BookService
         if (totalCopies < 1) return OperationResult.Fail("Трябва да има поне 1 копие.");
         if (_genreRepository.GetById(genreId) is null) return OperationResult.Fail("Избраният жанр не съществува.");
         return null;
+    }
+
+    public string AddBook(string title, string author)
+    {
+        if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(author)) return "Заглавието и авторът са задължителни.";
+        _bookRepository.Add(new Book { Title = title.Trim(), Author = author.Trim() });
+        return "Книгата е добавена успешно.";
+    }
+
+    public string BorrowBook(int id)
+    {
+        Book? book = _bookRepository.GetById(id);
+        if (book == null) return "Книгата не е намерена.";
+        if (book.IsBorrowed) return "Книгата вече е заета.";
+        book.IsBorrowed = true;
+        return "Книгата е заета успешно.";
+    }
+
+    public string ReturnBook(int id)
+    {
+        Book? book = _bookRepository.GetById(id);
+        if (book == null) return "Книгата не е намерена.";
+        if (!book.IsBorrowed) return "Книгата не е заета.";
+        book.IsBorrowed = false;
+        return "Книгата е върната успешно.";
     }
 }
