@@ -1,8 +1,8 @@
-@model IReadOnlyList<Book>
-@{ ViewData["Title"] = "Книги"; var availableCount = Model.Sum(book => Math.Max(0, book.TotalCopies - (book.IsBorrowed ? 1 : 0))); }
+@model List<BookListItem>
+@{ ViewData["Title"] = "Книги"; var availableCount = Model.Sum(book => book.AvailableCopies); }
 <h1>Книжният каталог</h1><p>Разгледай наличните заглавия и избери следващото си приключение.</p>
 <section class="shelf"><form class="catalog-tools" asp-action="Index" method="get"><input type="search" name="search" value="@ViewData["Search"]" placeholder="Търси по заглавие или автор" /><button type="submit">Търси</button><a class="add-link" asp-action="Create">+ Добави книга</a></form>
 <p>@availableCount налични копия</p>
-@if(Model.Count==0){<p>Каталогът е празен засега.</p>}else{<table><thead><tr><th>Заглавие</th><th>Автор</th><th>Година</th><th>Копия</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
-@foreach(var book in Model){<tr><td><a asp-action="Details" asp-route-id="@book.Id">@book.Title</a></td><td>@book.Author</td><td>@book.Year</td><td>@book.TotalCopies</td><td>@(book.IsBorrowed ? "Заета" : "Налична")</td><td><a asp-action="Edit" asp-route-id="@book.Id">Редактирай</a> <a class="danger-link" asp-action="Delete" asp-route-id="@book.Id">Изтрий</a> @if(book.IsBorrowed){<form class="inline-action" asp-action="Return" asp-route-id="@book.Id" method="post"><button type="submit">Върни</button></form>}else{<form class="inline-action" asp-action="Borrow" asp-route-id="@book.Id" method="post"><button type="submit">Заеми</button></form>}</td></tr>}
+@if(Model.Count==0){<p>Каталогът е празен засега.</p>}else{<table><thead><tr><th>Заглавие</th><th>Автор</th><th>Година</th><th>Жанр</th><th>Наличност</th><th>Действие</th></tr></thead><tbody>
+@foreach(var book in Model){<tr><td><a asp-action="Details" asp-route-id="@book.Id">@book.Title</a></td><td>@book.Author</td><td>@book.Year</td><td>@book.GenreName</td><td>@book.AvailableCopies от @book.TotalCopies</td><td><a asp-action="Edit" asp-route-id="@book.Id">Редактирай</a> <a class="danger-link" asp-action="Delete" asp-route-id="@book.Id">Изтрий</a></td></tr>}
 </tbody></table>}</section>

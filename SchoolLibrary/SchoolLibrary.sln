@@ -4,7 +4,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SchoolLibrary.ConsoleApp", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SchoolLibrary.Data", "SchoolLibrary.Data\SchoolLibrary.Data.csproj", "{18E173D5-77B2-4820-B6CD-10B8AADF6C9D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SchoolLibrary.service", "SchoolLibrary.service\SchoolLibrary.service.csproj", "{919711AA-5291-49F1-B3AF-95D03538FA8E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SchoolLibrary.Service", "SchoolLibrary.Service\SchoolLibrary.Service.csproj", "{919711AA-5291-49F1-B3AF-95D03538FA8E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SchoolLibrary.Tests", "SchoolLibrary.Tests\SchoolLibrary.Tests.csproj", "{B22DA805-A533-4C1A-8CEB-F2DE58DDA386}"
 EndProject
